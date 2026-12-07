@@ -37,7 +37,7 @@ const getBaseURL = (): string => {
  * 获取 Basic Auth Authorization
  */
 const getBasicAuthorization = (): string => {
-  const secretKey = import.meta.env.VITE_SECRET_KEY || 'luohuo_web_pro:luohuo_web_pro_secret'
+  const secretKey = import.meta.env.VITE_SECRET_KEY || 'cherryim_web_pro:cherryim_web_pro_secret'
   // Base64 编码
   return btoa(secretKey)
 }

@@ -16,6 +16,8 @@ import { visualizer } from 'rollup-plugin-visualizer'
 export default defineConfig(({ mode }: ConfigEnv) => {
   // 获取当前环境的配置,如何设置第三个参数则加载所有变量，而不是以"VITE_"前缀的变量
   const config = loadEnv(mode, process.cwd())
+  // 本地部署构建时可通过 CHERRYIM_NO_GZIP=1 关闭 gzip 插件，避免它删除原始静态资源
+  const noGzip = process.env.CHERRYIM_NO_GZIP === '1'
   return {
     resolve: {
       alias: {
@@ -58,8 +60,8 @@ export default defineConfig(({ mode }: ConfigEnv) => {
       /*开启gzip模式*/
       viteCompression({
         verbose: true, // 默认即可
-        disable: false, //是否禁用压缩(不禁用)
-        deleteOriginFile: true, //删除源文件
+        disable: noGzip, //是否禁用压缩(本地构建可关闭)
+        deleteOriginFile: !noGzip, //删除源文件
         threshold: 2000, // 设置只有超过 2k 的文件才执行压缩
         algorithm: 'gzip', // 指定使用gzip压缩
         ext: '.gz' // 指定压缩后的文件扩展名为".gz"
@@ -81,6 +83,7 @@ export default defineConfig(({ mode }: ConfigEnv) => {
       }
     },
     build: {
+      outDir: process.env.CHERRYIM_OUT_DIR || 'dist', // 本地构建可指定新目录，避免清空旧产物触发批量删除保护
       cssCodeSplit: true, // 启用 CSS 代码拆分
       minify: 'terser', // 指定使用哪种混淆器
       // chunk 大小警告的限制(kb)
