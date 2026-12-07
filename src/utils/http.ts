@@ -84,7 +84,7 @@ const createAxiosInstance = (): AxiosInstance => {
       // 添加租户 ID
       const tenantId = store.getTenantId
       if (tenantId) {
-        config.headers['tenant-id'] = tenantId
+        config.headers['tenantId'] = tenantId
       }
 
       // 添加当前路由路径

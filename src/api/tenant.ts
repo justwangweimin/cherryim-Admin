@@ -10,7 +10,9 @@ export function getTenantListApi(): Promise<TenantInfo[]> {
   return request<TenantInfo[]>({
     url: '/defTenant/all',
     method: 'get',
-    module: RequestModule.BASE
+    module: RequestModule.BASE,
+    // 登录前尚无租户上下文，本地单租户部署默认使用内置租户 1
+    headers: { tenantId: '1' }
   })
 }
 
@@ -23,7 +25,9 @@ export function getUserTenantListApi(): Promise<TenantInfo[]> {
   return request<TenantInfo[]>({
     url: `/defTenant/listTenantByUserId`,
     method: 'get',
-    module: RequestModule.BASE
+    module: RequestModule.BASE,
+    // 登录页选租户前调用，后端需要 tenantId 才能查询
+    headers: { tenantId: '1' }
   })
 }
 

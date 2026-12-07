@@ -120,7 +120,7 @@ export const userStore = defineStore('localUserInfo', {
 
         // 调用切换租户 API
         const switchData = await switchTenantAndOrgApi({
-          clientId: 'luohuo_web_pro' // 使用配置的客户端 ID
+          clientId: 'cherryim_web_pro' // 使用配置的客户端 ID
         })
 
         // 更新 token
